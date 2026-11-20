@@ -1,0 +1,38 @@
+From: =?UTF-8?B?SG9zcGl0YWwgQmlsbGluZyAmIFJlY29yZHMgU3lzdGVt?= <noreply@hospital.local>
+Reply-To: <noreply@hospital.local>
+To: <doctor@hospital.com>, <hr@hospital.com>
+Cc: <supervisor@hospital.com>
+Subject: =?UTF-8?B?VGVzdCBOdXJzaW5nIElQRCBCaWxsaW5nIFJlcG9ydA==?=
+Date: Tue, 10 Nov 2026 11:26:53 +0530
+Message-ID: <1794290213.6ee780e97d3e5d58@hospital.local>
+X-Mailer: Hospital Billing System Mailer (PHP 8)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_Part_Mixed_dd1ff775c404dd94ffa95869b164684d"
+
+------=_Part_Mixed_dd1ff775c404dd94ffa95869b164684d
+Content-Type: multipart/alternative; boundary="----=_Part_Alt_ee67bb1d617846565fc51bc498fa5f37"
+
+------=_Part_Alt_ee67bb1d617846565fc51bc498fa5f37
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Test Nursing Report - Attached is the test report.
+
+------=_Part_Alt_ee67bb1d617846565fc51bc498fa5f37
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<h3>Test Nursing Report</h3><p>Attached is the test report.</p>
+
+------=_Part_Alt_ee67bb1d617846565fc51bc498fa5f37--
+
+------=_Part_Mixed_dd1ff775c404dd94ffa95869b164684d
+Content-Type: application/vnd.ms-excel; name="=?UTF-8?B?TnVyc2luZ19SZXBvcnRfVGVzdC54bHM=?="
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="=?UTF-8?B?TnVyc2luZ19SZXBvcnRfVGVzdC54bHM=?="
+
+77u/PGh0bWw+PGJvZHk+PHRhYmxlPjx0cj48dGg+UEVSTlI8L3RoPjx0aD5MR0FSVDwvdGg+PHRo
+PlBBWUJMRV9BTU9VTlQ8L3RoPjwvdHI+PHRyPjx0ZD40MDAxMjM0PC90ZD48dGQ+NTEwNzwvdGQ+
+PHRkPjE1MDAwPC90ZD48L3RyPjwvdGFibGU+PC9ib2R5PjwvaHRtbD4=
+
+------=_Part_Mixed_dd1ff775c404dd94ffa95869b164684d--
