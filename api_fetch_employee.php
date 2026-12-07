@@ -57,7 +57,9 @@ $sql = "
         NAME_FIRST,
         NAME_MIDDLE,
         NAME_LAST,
-        RELATION
+        RELATION,
+        CELLPHONE_1_NR,
+        PHONE_1_NR
     FROM NGES_HIS_PERSON
     WHERE UPPER(TRIM(REG_CATEG_IDNO)) = :in1
        OR UPPER(TRIM(REG_CATEG_IDNO)) = :in2 || 'E'
@@ -126,11 +128,12 @@ if ($employee_name === '') {
 }
 
 echo json_encode([
-    'success'       => true,
-    'found'         => true,
-    'employee_id'   => trim($row['REG_CATEG_IDNO'] ?: $employee_id),
-    'patient_id'    => trim($row['REG_CATEG_IDNO'] ?: $employee_id),
-    'id_no_name'    => trim($row['ID_NO_NAME'] ?? ''),
-    'employee_name' => $employee_name,
-    'message'       => "Employee details fetched successfully from NGES_HIS_PERSON."
+    'success'        => true,
+    'found'          => true,
+    'employee_id'    => trim($row['REG_CATEG_IDNO'] ?: $employee_id),
+    'patient_id'     => trim($row['REG_CATEG_IDNO'] ?: $employee_id),
+    'id_no_name'     => trim($row['ID_NO_NAME'] ?? ''),
+    'employee_name'  => $employee_name,
+    'contact_number' => trim($row['CELLPHONE_1_NR'] ?? $row['PHONE_1_NR'] ?? ''),
+    'message'        => "Employee details fetched successfully from NGES_HIS_PERSON."
 ]);

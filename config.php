@@ -6,9 +6,10 @@ define('DB_USERNAME', 'system');
 define('DB_PASSWORD', '27082007');
 define('DB_TNS',
     "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=1521))" .
-    "(CONNECT_DATA=(SERVICE_NAME=orcl)))"
+    "(CONNECT_DATA=(SID=orcl)))"
 );
 define('DB_TABLE', 'USERS');
+define('DB_USER_COL', 'USERNAME');
 
 // Session timeout in seconds (30 minutes)
 define('SESSION_TIMEOUT', 1800);

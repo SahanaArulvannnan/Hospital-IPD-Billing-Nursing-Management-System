@@ -28,7 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Database connection failed. Please try again.';
         } else {
             // Check if username already exists
-            $checkSql = 'SELECT COUNT(*) AS CNT FROM NGES_HIS_USERS WHERE LOWER(LOGIN_ID) = LOWER(:uname)';
+            $userCol = defined('DB_USER_COL') ? DB_USER_COL : 'USERNAME';
+            $checkSql = 'SELECT COUNT(*) AS CNT FROM ' . DB_TABLE . ' WHERE LOWER(' . $userCol . ') = LOWER(:uname)';
             $stmt = oci_parse($conn, $checkSql);
             oci_bind_by_name($stmt, ':uname', $username);
             oci_execute($stmt);
@@ -42,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Hash password securely with bcrypt
                 $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
-                $insertSql = 'INSERT INTO NGES_HIS_USERS (LOGIN_ID, PASSWORD) VALUES (:uname, :pword)';
+                $insertSql = 'INSERT INTO ' . DB_TABLE . ' (' . $userCol . ', PASSWORD) VALUES (:uname, :pword)';
                 $insertStmt = oci_parse($conn, $insertSql);
                 oci_bind_by_name($insertStmt, ':uname', $username);
                 oci_bind_by_name($insertStmt, ':pword', $hashedPassword);

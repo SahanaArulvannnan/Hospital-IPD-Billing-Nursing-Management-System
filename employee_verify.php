@@ -439,7 +439,7 @@ unset($_SESSION['flash_success'], $_SESSION['flash_error']);
                 <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
             </svg>
-            Employee Registration
+            Baby Registration
         </h1>
     </div>
 
@@ -621,7 +621,7 @@ unset($_SESSION['flash_success'], $_SESSION['flash_error']);
                                 <polyline points="17 21 17 13 7 13 7 21"></polyline>
                                 <polyline points="7 3 7 8 15 8"></polyline>
                             </svg>
-                            Register Employee
+                            Register Baby
                         </button>
                     </div>
                 </div>
@@ -658,14 +658,15 @@ unset($_SESSION['flash_success'], $_SESSION['flash_error']);
         });
     }
 
-    const employeeIdInput   = document.getElementById('employee_id');
-    const employeeNameInput = document.getElementById('employee_name');
-    const btnSearch         = document.getElementById('btnSearch');
-    const btnText           = btnSearch.querySelector('.btn-text');
-    const spinner           = btnSearch.querySelector('.spinner');
-    const employeeStatus    = document.getElementById('employeeStatus');
-    const btnReset          = document.getElementById('btnReset');
-    const form              = document.getElementById('employeeForm');
+    const employeeIdInput      = document.getElementById('employee_id');
+    const employeeNameInput    = document.getElementById('employee_name');
+    const contactNumberInput   = document.getElementById('contact_number');
+    const btnSearch            = document.getElementById('btnSearch');
+    const btnText              = btnSearch.querySelector('.btn-text');
+    const spinner              = btnSearch.querySelector('.spinner');
+    const employeeStatus       = document.getElementById('employeeStatus');
+    const btnReset             = document.getElementById('btnReset');
+    const form                 = document.getElementById('employeeForm');
 
     let debounceTimer = null;
     let lastFetched = '';
@@ -761,9 +762,21 @@ unset($_SESSION['flash_success'], $_SESSION['flash_error']);
                 }
 
                 if (data.found) {
-                    // Populate ONLY Employee Name from NGES_HIS_PERSON.
-                    // Other fields are entered manually and NOT auto fetched.
+                    // Populate Employee Name from NGES_HIS_PERSON
                     employeeNameInput.value = data.employee_name || '';
+
+                    // Populate Contact Number 1 if available and field is still empty
+                    if (data.contact_number && data.contact_number.trim() !== '') {
+                        contactNumberInput.value = data.contact_number.trim();
+                        // Subtle green highlight on contact number
+                        contactNumberInput.style.borderColor = '#10b981';
+                        contactNumberInput.style.background = '#ecfdf5';
+                        setTimeout(() => {
+                            contactNumberInput.style.borderColor = '';
+                            contactNumberInput.style.background = '';
+                        }, 1000);
+                    }
+
                     hideStatus();
 
                     // Subtle highlight on employee name
@@ -776,6 +789,7 @@ unset($_SESSION['flash_success'], $_SESSION['flash_error']);
 
                 } else {
                     employeeNameInput.value = '';
+                    contactNumberInput.value = '';
                     showStatus('error', data.message || `Employee ID "${id}" not found in NGES_HIS_PERSON.`);
                 }
             })

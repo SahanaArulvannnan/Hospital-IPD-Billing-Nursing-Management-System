@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Sanitize inputs
 $input_user = trim($_POST['username'] ?? '');
-$input_pass = $_POST['password'] ?? '';
+$input_pass = $_POST['password'] ?? '';          
 
 // Basic validation
 if (empty($input_user) || empty($input_pass)) {
@@ -29,7 +29,8 @@ if (!$conn) {
 }
 
 // Parameterized query — safe from SQL injection
-$query = 'SELECT PASSWORD FROM ' . DB_TABLE . ' WHERE USERNAME = :uname';
+$userCol = defined('DB_USER_COL') ? DB_USER_COL : 'USERNAME';
+$query = 'SELECT PASSWORD FROM ' . DB_TABLE . ' WHERE ' . $userCol . ' = :uname';
 $stmt  = oci_parse($conn, $query);
 
 if (!$stmt) {
